@@ -1,0 +1,24 @@
+{
+  "name": "demusic",
+  "version": "1.0.0",
+  "description": "Create AI songs and lyrics with DEMusic directly from Claude — upfront credit estimation, human-in-the-loop confirmation, async status tracking, and shareable song links.",
+  "author": {
+    "name": "DEMusic",
+    "email": "support@demusic.si",
+    "url": "https://demusic.si"
+  },
+  "homepage": "https://demusic.si",
+  "repository": "https://github.com/mangerik/demusic-plugins",
+  "license": "MIT",
+  "keywords": [
+    "mcp",
+    "music",
+    "ai-music",
+    "song-generation",
+    "lyrics",
+    "demusic"
+  ],
+  "commands": "./commands",
+  "skills": "./skills",
+  "mcpServers": "./.mcp.json"
+}

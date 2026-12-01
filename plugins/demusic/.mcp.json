@@ -1,0 +1,8 @@
+{
+  "mcpServers": {
+    "demusic": {
+      "type": "http",
+      "url": "https://demusic.si/api/mcp"
+    }
+  }
+}
