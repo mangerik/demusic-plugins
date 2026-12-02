@@ -1,13 +1,13 @@
 # DEMusic Plugins for Claude
 
-Official Claude Plugin Marketplace for **[DEMusic](https://demusic.si)** — create AI songs and lyrics directly from **Claude Code**, **Claude Desktop**, and **Cowork** using DEMusic Remote MCP (`https://demusic.si/api/mcp`) with 1-click OAuth 2.1.
+Official Claude Plugin Marketplace for **[DEMusic](https://demusic.si)** — create, extend, manage, and export AI music directly from **Claude Code**, **Claude Desktop**, and **Cowork** using DEMusic Remote MCP (`https://demusic.si/api/mcp`) with 1-click OAuth 2.1.
 
 ## Included Plugin
 
 - **`demusic`** (`./plugins/demusic`)
-  - **Remote MCP Server:** `https://demusic.si/api/mcp` (OAuth 2.1 with PKCE, RFC 9728/8414 discovery)
-  - **Agent Skill:** `demusic-song-creator` (credit estimation, mandatory confirmation before paid generation, async polling, copyright guardrails)
-  - **Slash Commands:** `/generate-song`, `/write-lyrics`, `/my-songs`, `/check-credits`
+  - **Remote MCP Server:** `https://demusic.si/api/mcp` (`20` tools, `4` prompts, `6` resources/templates, embedded MCP Apps audio player, OAuth 2.1 with PKCE & RFC 9728/8414 discovery)
+  - **Agent Skill:** `demusic-song-creator` (credit estimation, mandatory 2-step confirmation before paid or destructive actions, async polling, WAV/stems/MP4 export, copyright guardrails)
+  - **Slash Commands (8):** `/generate-song`, `/write-lyrics`, `/extend-song`, `/export-media`, `/manage-song`, `/explore-music`, `/my-songs`, `/check-credits`
 
 ## Install
 
@@ -41,6 +41,7 @@ claude mcp add --transport http demusic https://demusic.si/api/mcp \
 ## Links
 
 - Website: [https://demusic.si](https://demusic.si)
+- MCP Guide: [https://demusic.si/mcp](https://demusic.si/mcp)
 - Connected Apps & API Keys: [https://demusic.si/settings/api-keys](https://demusic.si/settings/api-keys)
-- Support: `support@demusic.si`
+- Support: [https://demusic.si/support](https://demusic.si/support) (`support@demusic.si`)
 - License: MIT

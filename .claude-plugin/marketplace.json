@@ -6,15 +6,15 @@
     "url": "https://demusic.si"
   },
   "metadata": {
-    "description": "Official DEMusic plugin marketplace for Claude Code, Claude Desktop, and Cowork — create AI songs and lyrics via DEMusic MCP with 1-click OAuth 2.1.",
-    "version": "1.0.0"
+    "description": "Official DEMusic plugin marketplace for Claude Code, Claude Desktop, and Cowork — create, extend, manage, and export AI music via DEMusic MCP with 1-click OAuth 2.1.",
+    "version": "1.1.0"
   },
   "plugins": [
     {
       "name": "demusic",
       "source": "./plugins/demusic",
-      "description": "Create AI songs and lyrics with DEMusic directly from Claude — upfront credit estimation, human-in-the-loop confirmation, async status tracking, and shareable song links.",
-      "version": "1.0.0",
+      "description": "Create, extend, manage, and export AI songs and lyrics with DEMusic directly from Claude — 20 MCP tools, 4 workflow prompts, 6 resources, upfront credit preview, 2-step confirmation, and an embedded audio player.",
+      "version": "1.1.0",
       "author": {
         "name": "DEMusic",
         "email": "support@demusic.si",
@@ -29,6 +29,9 @@
         "ai-music",
         "song-generation",
         "lyrics",
+        "stems",
+        "wav",
+        "music-video",
         "demusic"
       ],
       "category": "music"
