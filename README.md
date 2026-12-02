@@ -1,13 +1,13 @@
 # DEMusic Plugins for Claude
 
-Official Claude Plugin Marketplace for **[DEMusic](https://demusic.si)** — create, extend, manage, and export AI music directly from **Claude Code**, **Claude Desktop**, and **Cowork** using DEMusic Remote MCP (`https://demusic.si/api/mcp`) with 1-click OAuth 2.1.
+Official Claude Plugin Marketplace for **[DEMusic](https://demusic.si)** — create, extend, manage, export AI music, and direct beat-synced **Music Videos** directly from **Claude Code**, **Claude Desktop**, and **Cowork** using DEMusic Remote MCP (`https://demusic.si/api/mcp`) with 1-click OAuth 2.1.
 
 ## Included Plugin
 
 - **`demusic`** (`./plugins/demusic`)
-  - **Remote MCP Server:** `https://demusic.si/api/mcp` (`20` tools, `4` prompts, `6` resources/templates, embedded MCP Apps audio player, OAuth 2.1 with PKCE & RFC 9728/8414 discovery)
-  - **Agent Skill:** `demusic-song-creator` (credit estimation, mandatory 2-step confirmation before paid or destructive actions, async polling, WAV/stems/MP4 export, copyright guardrails)
-  - **Slash Commands (8):** `/generate-song`, `/write-lyrics`, `/extend-song`, `/export-media`, `/manage-song`, `/explore-music`, `/my-songs`, `/check-credits`
+  - **Remote MCP Server:** `https://demusic.si/api/mcp` (`35` tools, `7` prompts, `11` resources/templates, embedded MCP Apps audio & MV Studio preview players, OAuth 2.1 with PKCE & RFC 9728/8414 discovery)
+  - **Agent Skills (2):** `demusic-song-creator` (credit estimation, mandatory 2-step confirmation, async polling, WAV/stems/MP4 export, copyright guardrails) & `demusic-mv-director` (5-stage AI Music Video Director workflow, Music DNA + vocal-stem lip-sync, 3-panel artist lock, transparent RAB tiers, hybrid video routing, beat-snapped FFmpeg Render v2)
+  - **Slash Commands (12):** `/generate-song`, `/write-lyrics`, `/extend-song`, `/export-media`, `/manage-song`, `/explore-music`, `/my-songs`, `/check-credits`, `/create-mv`, `/mv-canvas`, `/reels-hook`, `/artist-sheet`
 
 ## Install
 

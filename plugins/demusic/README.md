@@ -1,31 +1,32 @@
 # DEMusic Plugin for Claude
 
-Create, extend, manage, and export original AI songs and lyrics with **[DEMusic](https://demusic.si)** directly inside **Claude Desktop**, **Cowork**, **Claude Code**, and **claude.ai** — with 1-click OAuth 2.1 login, upfront credit estimation, 2-step human-in-the-loop confirmation, async status tracking, an embedded **MCP Apps** audio player, and instant share links.
+Create, extend, manage, and export original AI songs, lyrics, and beat-synced **Music Videos** with **[DEMusic](https://demusic.si)** directly inside **Claude Desktop**, **Cowork**, **Claude Code**, and **claude.ai** — with 1-click OAuth 2.1 login, upfront credit estimation, 2-step human-in-the-loop confirmation, async status tracking, a persistent **MV Creator Node Canvas** synced with the DEMusic web studio, embedded **MCP Apps** audio & MV preview players, and instant share links.
 
-## Features (v1.1.0 — MCP v2)
+## Features (v2.0.0 — MCP v3 + MV Creator)
 
 - **Remote MCP Server (`https://demusic.si/api/mcp`)** with built-in **OAuth 2.1** (PKCE `S256`, CIMD + DCR, 1-click consent, instant revocation from DEMusic settings).
-- **20 MCP Tools:**
-  - **Read-only (`read` scope — 12 tools):** `get_credit_balance`, `list_feature_prices`, `get_generation_status`, `list_my_songs`, `get_song`, `search_public_songs`, `list_my_generations`, `list_style_presets`, `browse_explore`, `get_credit_history`, `get_creator_profile`, `get_song_derived_media`
-  - **Write, Paid & Song Management (`generate` scope — 8 tools):** `write_lyrics`, `generate_song`, `update_song`, `delete_song`, `extend_song`, `export_song_wav`, `split_song_stems`, `generate_music_video`
-- **4 MCP Prompts:**
+- **35 MCP Tools (4 Scopes):**
+  - **Music Read-only (`read` scope — 12 tools):** `get_credit_balance`, `list_feature_prices`, `get_generation_status`, `list_my_songs`, `get_song`, `search_public_songs`, `list_my_generations`, `list_style_presets`, `browse_explore`, `get_credit_history`, `get_creator_profile`, `get_song_derived_media`
+  - **Music Write & Export (`generate` scope — 8 tools):** `write_lyrics`, `generate_song`, `update_song`, `delete_song`, `extend_song`, `export_song_wav`, `split_song_stems`, `generate_music_video`
+  - **MV Creator Read & Planning (`studio:read` scope — 5 tools):** `list_mv_templates`, `list_mv_projects`, `get_mv_project_graph`, `list_artist_cast`, `estimate_mv_plan_cost`
+  - **MV Creator Canvas & Production (`studio:write` scope — 10 tools):** `create_mv_project`, `add_mv_node`, `connect_mv_nodes`, `update_mv_node`, `analyze_mv_audio`, `generate_mv_character_sheet`, `generate_mv_image`, `generate_mv_video`, `render_mv_output`, `share_mv_project`
+- **7 MCP Prompts:**
   - `compose_song_brief` — guided songwriting, pricing preview, confirmation, and generation
   - `jingle_maker` — 30–60 second catchy brand/product jingle workflow
   - `extend_and_master` — inspect a song, pick `continueAt`, extend, and optionally export WAV/stems
   - `catalog_discovery` — prompt-injection-safe exploration of public songs, presets, and creators
-- **6 MCP Resources & Templates (`read` scope):**
-  - Static: `ui://demusic/song-player.html` (embedded MCP Apps player), `demusic://catalog/styles`, `demusic://catalog/pricing`
-  - Templates: `demusic://songs/{songId}`, `demusic://media/songs/{songId}/cover`, `demusic://media/songs/{songId}/audio/{chunk}`
-- **Agent Skill (`demusic-song-creator`)** guiding safe end-to-end workflows (live price preview first, explicit confirmation before spending credits or deleting songs, zero-credit `already_ready` short-circuit for derived media, polite polling, and prompt-injection safety).
-- **8 Slash Commands:**
-  - `/generate-song` — preview cost, confirm, generate two song variants, and track until ready
-  - `/write-lyrics` — draft AI song lyrics from a theme or story
-  - `/my-songs` — browse or search your DEMusic song library
-  - `/check-credits` — inspect your credit balance and current prices across all features
-  - `/extend-song` — inspect a song, choose `continueAt`, extend with 2-step confirmation, and track status
-  - `/export-media` — check existing derived files and export lossless WAV, vocal/instrumental stems, or MP4 music video
-  - `/manage-song` — rename a song, switch visibility (`private` / `unlisted` / `public`), or delete with 2-step confirmation
-  - `/explore-music` — browse trending/new public songs, official style presets, search the catalog, or inspect creator profiles
+  - `direct_music_video` — full 5-stage AI Music Video Director workflow from song DNA to multi-format rendered MP4
+  - `create_reels_hook_mv` — fast-track 20–30s vertical 9:16 chorus hook MV with vocal-stem lip-sync & kinetic lyrics
+  - `create_artist_persona_sheet` — reusable 3-panel single-face Artist Persona Reference Sheet for consistent cast identity
+- **11 MCP Resources & Templates:**
+  - Static (`read` / `studio:read`): `ui://demusic/song-player.html` (MCP Apps audio player), `ui://demusic/mv-studio-preview.html` (MCP Apps MV Studio Canvas preview), `demusic://catalog/styles`, `demusic://catalog/pricing`, `demusic://mv/templates`, `demusic://mv/projects`, `demusic://mv/cast`
+  - Templates (`read` / `studio:read`): `demusic://songs/{songId}`, `demusic://media/songs/{songId}/cover`, `demusic://media/songs/{songId}/audio/{chunk}`, `demusic://mv/projects/{projectId}`
+- **2 Agent Skills:**
+  - **`demusic-song-creator`** — safe end-to-end music workflows (live pricing, 2-step confirmation, zero-credit `already_ready` short-circuit, polite polling, prompt-injection safety)
+  - **`demusic-mv-director`** — 5-stage AI Music Video production discipline (Music DNA + vocal-stem slicing for `omnihuman-1-5`, 3-panel character lock, transparent RAB tiers, hybrid model routing, frame-chaining, beat-snapped FFmpeg Render v2, Web Canvas handoff)
+- **12 Slash Commands:**
+  - Music (8): `/generate-song`, `/write-lyrics`, `/my-songs`, `/check-credits`, `/extend-song`, `/export-media`, `/manage-song`, `/explore-music`
+  - MV Creator (4): `/create-mv`, `/mv-canvas`, `/reels-hook`, `/artist-sheet`
 
 ---
 
@@ -62,7 +63,8 @@ claude mcp add --transport http demusic https://demusic.si/api/mcp \
 
 ## Important Notes
 
-- **Credits & 2-step confirmation:** All paid tools (`write_lyrics`, `generate_song`, `extend_song`, `export_song_wav`, `split_song_stems`, `generate_music_video`) and destructive `delete_song` require a `confirm: false` preview before executing with `confirm: true`. If a derived media asset already exists, export tools return `status: "already_ready"` with `0` credits charged. If a server-side generation fails, held credits are automatically refunded.
+- **Credits & 2-step confirmation:** All paid music tools (`write_lyrics`, `generate_song`, `extend_song`, `export_song_wav`, `split_song_stems`, `generate_music_video`), destructive `delete_song`, and paid MV Creator production tools (`analyze_mv_audio`, `generate_mv_character_sheet`, `generate_mv_image`, `generate_mv_video`, `render_mv_output`) require a `confirm: false` preview before executing with `confirm: true`. If a derived media asset already exists, export tools return `status: "already_ready"` with `0` credits charged. If a server-side generation fails, held credits are automatically refunded.
+- **Persistent MV Creator Node Canvas:** Every MV project, node (`audio_master`, `stem_vocals`, `audio_slice`, `character`, `image`, `video`, `render_output`), and typed edge created in chat is stored in your DEMusic account so you can inspect or tweak the live node graph anytime on [demusic.si/ai-studio](https://demusic.si/ai-studio).
 - **Song visibility:** Songs created or extended through MCP start as **`public`** by default so share links open without login. You can switch any song to **`private`** or **`unlisted`** directly in chat via `update_song` / `/manage-song` (0 credits) or on [demusic.si](https://demusic.si).
 - **Revoking access:** Disconnect Claude or revoke API keys anytime in **Settings → API keys** on [demusic.si/settings/api-keys](https://demusic.si/settings/api-keys).
 

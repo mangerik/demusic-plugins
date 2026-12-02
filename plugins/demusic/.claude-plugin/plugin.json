@@ -1,7 +1,7 @@
 {
   "name": "demusic",
-  "version": "1.1.0",
-  "description": "Create, extend, manage, and export AI songs and lyrics with DEMusic directly from Claude — 20 MCP tools, 4 workflow prompts, 6 resources, upfront credit preview, 2-step confirmation, and an embedded audio player.",
+  "version": "2.0.0",
+  "description": "Create, extend, manage, and export AI songs, lyrics, and beat-synced Music Videos with DEMusic directly from Claude — 35 MCP tools, 7 workflow prompts, 11 resources, MV Creator Node Canvas, shareable remix links, upfront credit preview, 2-step confirmation, and embedded audio & MV Studio preview players.",
   "author": {
     "name": "DEMusic",
     "email": "support@demusic.si",
@@ -19,6 +19,8 @@
     "stems",
     "wav",
     "music-video",
+    "mv-creator",
+    "node-canvas",
     "demusic"
   ],
   "commands": "./commands",
